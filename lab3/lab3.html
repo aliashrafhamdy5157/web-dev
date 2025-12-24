@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="lab3.css">
+
+
+</head>
+
+<body>
+    <div>
+        <div>
+            <h1>IOS Calculator</h1>
+            <p id="textfield">0</p>
+        </div>
+        <button onclick="reset()">AC</button>
+        <button onclick="appendnumber('0')">0</button>
+        <button onclick="appendnumber('1')">1</button>
+        <button onclick="appendnumber('2')">2</button>
+        <button onclick="appendnumber('3')">3</button>
+        <button onclick="appendnumber('4')">4</button>
+        <button onclick="appendnumber('5')">5</button>
+        <button onclick="appendnumber('6')">6</button>
+        <button onclick="appendnumber('7')">7</button>
+        <button onclick="appendnumber('8')">8</button>
+        <button onclick="appendnumber('9')">9</button>
+        <button onclick="operation('+')">+</button>
+        <button onclick="operation('-')">-</button>
+        <button onclick="operation('x')">x</button>
+        <button onclick="compute('=')">=</button>
+
+
+    </div>
+
+
+</body>
+
+
+<script>
+   let currtext='';
+   let prevtext = '';
+   let oper='';
+   let result = 0;
+    function appendnumber(number){
+        currtext+=number;
+        document.getElementById("textfield").textContent = currtext;
+
+    }
+
+    function reset(){
+                document.getElementById("textfield").textContent = '0';
+                result='0'
+                currtext=''
+                prevtext='';
+                oper='';
+
+
+    }
+    function operation(operator){
+        currtext+=operator;
+        document.getElementById("textfield").textContent = currtext;
+        prevtext = currtext;
+        currtext = '';
+
+        oper=operator;
+
+    }
+    function compute(){
+        if(prevtext=='' || currtext==''){
+            return;
+        }
+            let prev = parseFloat(prevtext);
+           let curr = parseFloat(currtext);
+        
+
+        switch (oper) {
+            case '+':
+                result = prev + curr;
+            break;
+            case '-':
+                result = prev - curr;
+            break;
+            case 'x':
+                result = prev * curr;
+            break;
+        default:
+            return;
+    }
+
+        document.getElementById("textfield").textContent = result;
+
+        
+
+    }
+
+
+</script>
